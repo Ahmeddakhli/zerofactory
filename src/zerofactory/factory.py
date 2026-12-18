@@ -260,3 +260,9 @@ def _business_project(self,pid):
     return {"project":pid,"business":plan,"markdown":_business_md(plan),
             "next":"record an economic_signal in discovery answers, then plan-full"}
 Factory.business_project=_business_project
+
+from .agentops import AgentOps as _AgentOps
+def _agentops(self):
+    if not hasattr(self,"_ops"):self._ops=_AgentOps(self.store)
+    return self._ops
+Factory.agentops=_agentops

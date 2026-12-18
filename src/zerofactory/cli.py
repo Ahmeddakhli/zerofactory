@@ -33,6 +33,13 @@ def main(argv=None):
     sub.add_parser("skills")
     bp=sub.add_parser("business-plan"); bp.add_argument("project")
     cr=sub.add_parser("crew"); cr.add_argument("kind"); cr.add_argument("--risk",default="normal")
+    mm=sub.add_parser("remember"); mm.add_argument("project"); mm.add_argument("text"); mm.add_argument("--kind",default="decision")
+    rt=sub.add_parser("retrieve"); rt.add_argument("project"); rt.add_argument("query"); rt.add_argument("--k",type=int,default=5)
+    cp=sub.add_parser("checkpoint"); cp.add_argument("thread"); cp.add_argument("node"); cp.add_argument("state",help="JSON object")
+    rs2=sub.add_parser("resume"); rs2.add_argument("thread")
+    gd=sub.add_parser("guard"); gd.add_argument("text")
+    ap2=sub.add_parser("approval-payload"); ap2.add_argument("project"); ap2.add_argument("gate"); ap2.add_argument("summary")
+    mt=sub.add_parser("metrics"); mt.add_argument("thread")
     args=p.parse_args(argv)
     f=Factory(args.db,Policy.load(args.policy))
     out=None
@@ -62,6 +69,13 @@ def main(argv=None):
     elif args.cmd=="business-plan": out=f.business_project(args.project)
     elif args.cmd=="crew":
         from .review import route_task; out=route_task(args.kind,args.risk)
+    elif args.cmd=="remember": out={"memory":f.agentops().remember(args.project,args.text,args.kind)}
+    elif args.cmd=="retrieve": out={"results":f.agentops().retrieve(args.project,args.query,args.k)}
+    elif args.cmd=="checkpoint": out=f.agentops().checkpoint(args.thread,args.node,json.loads(args.state))
+    elif args.cmd=="resume": out=f.agentops().resume(args.thread)
+    elif args.cmd=="guard": out=f.agentops().guard(args.text)
+    elif args.cmd=="approval-payload": out=f.agentops().approval_payload(args.project,args.gate,args.summary)
+    elif args.cmd=="metrics": out=f.agentops().metrics(args.thread)
     print(json.dumps(out,ensure_ascii=False,indent=2,default=str))
 
 if __name__=="__main__": main()

@@ -72,3 +72,12 @@ MIT repos delegate-skills, guard-skills, review-skills, design-hillclimb
 code: crews + thinking-effort routing, debate review P0/P1/P2/Nitpick,
 evidence-before/after, blind hill-climb tally. Rejected: paid subscription
 fuel, auto-merge bots, WordPress/Clerk/Supabase stack (Laravel target).
+
+## Coursera syllabi (concepts only)
+Public official Coursera descriptions/syllabi for IBM Building AI Agents and
+Agentic Workflows, IBM RAG and Agentic AI, Large Language Models for
+Developers, and AI Automation Engineer with n8n were studied 18 Dec 2026.
+No course text, code, quizzes, assignments, or certificates were copied or
+completed. Concepts re-implemented originally: checkpoint/interrupt state,
+tool allowlists/schema/approval, memory retrieval/citations, evaluation,
+guardrails, traces, HITL approval payloads.

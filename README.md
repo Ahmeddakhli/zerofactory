@@ -98,3 +98,9 @@ tests / review / ui), two-model debate review (main findings; challenger
 confirms, refutes only with code evidence, or downgrades; P0/P1 blocks),
 before/after evidence packs, and blind UI hill-climb rounds where a losing
 fix is reverted. Local/manual lanes by default: zero cost, human commits.
+
+## Coursera-informed agent operations (v1.4)
+Checkpoints/resume/interrupts, local project-memory retrieval with citations,
+least-privilege tool validation, injection/secret guardrails, retrieval and
+grounding evaluation, traces/metrics, and signed human-approval payloads for
+n8n-style workflows. See `docs/COURSERA_LEARNING.md`.
