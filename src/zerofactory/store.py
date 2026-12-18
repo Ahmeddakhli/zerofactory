@@ -72,6 +72,7 @@ def _extend_store():
           prd TEXT,repo TEXT,state TEXT,created REAL,updated REAL);
         CREATE TABLE IF NOT EXISTS leases(task_id TEXT PRIMARY KEY,owner TEXT,
           fencing INT,expires REAL);
+        CREATE TABLE IF NOT EXISTS project_meta(project_id TEXT,k TEXT,v TEXT,PRIMARY KEY(project_id,k));
         CREATE TABLE IF NOT EXISTS evidence(id INTEGER PRIMARY KEY,task_id TEXT,
           kind TEXT,payload TEXT,created REAL);
         """); self.db.commit()
@@ -117,6 +118,11 @@ def _extend_store():
         # keep tombstone so fencing tokens stay monotonic across owners
         self.db.execute("UPDATE leases SET owner='',expires=0 WHERE task_id=? AND owner=?", (tid, owner))
         self.db.commit()
+    def set_meta(self,pid,k,v):
+        self.db.execute("INSERT OR REPLACE INTO project_meta VALUES(?,?,?)",(pid,k,json.dumps(v,ensure_ascii=False,default=str)));self.db.commit()
+    def get_meta(self,pid,k,default=None):
+        r=self.db.execute("SELECT v FROM project_meta WHERE project_id=? AND k=?",(pid,k)).fetchone()
+        return json.loads(r[0]) if r else default
     def add_evidence(self, tid, kind, payload):
         self.db.execute("INSERT INTO evidence(task_id,kind,payload,created) VALUES(?,?,?,?)",
                         (tid, kind, json.dumps(payload, ensure_ascii=False, default=str), time.time()))

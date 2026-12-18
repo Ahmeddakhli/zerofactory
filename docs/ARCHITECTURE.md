@@ -45,3 +45,12 @@ installed) -> [REVIEW GATE] -> Draft PR -> human merges/deploys.
 3. Debate review lane (two model families, evidence refutation, P0/P1/P2).
 4. UI hill-climb rounds with screenshot scoring and revert.
 5. LangGraph adapter with `interrupt()` gates mirroring approvals.
+
+## v1.1 discovery pipeline
+idea -> interactive discovery (23 required + content-triggered follow-ups,
+completeness %) -> research adapters (public GitHub search + web search,
+zero-cost/no keys, sourced URLs; honest offline-pattern fallback) ->
+scored feature proposals (impact/confidence vs effort/risk, phase v1/v1.1/later,
+owner-selectable) -> FULL PLAN (answers+research+selected+slices+skills+QA)
+-> [FULL-PLAN GATE digest-bound single-use] -> build-full scaffold/docs/tasks
+with professional skills mapped per slice -> per-slice execution -> Draft PR.

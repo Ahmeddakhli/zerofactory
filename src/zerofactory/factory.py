@@ -179,3 +179,75 @@ for _name, _fn in [("idea", _idea), ("_prd_of", _prd_of), ("approve_prd", _appro
                    ("build", _build), ("qa", _qa), ("repair", _repair),
                    ("preview", _preview), ("report", _report)]:
     setattr(Factory, _name, _fn)
+
+
+# --- v1.1: discovery -> research -> proposals -> FULL PLAN gate ----------
+from .discovery import next_questions as _next_q, completeness as _complete, run_interactive as _run_interactive
+from .research import research as _research
+from .proposals import propose as _propose, select as _select
+from .fullplan import build_full_plan as _build_full_plan, plan_markdown as _plan_md
+from .skills import discover as _discover_skills
+
+def _discover(self,pid,answers=None,interactive=False,input_fn=input,output_fn=print):
+    self._guard(); saved=self.store.get_meta(pid,"answers",{}) or {}
+    saved.update(answers or {})
+    if interactive:
+        out=_run_interactive(saved,input_fn,output_fn); saved=out["answers"]
+    self.store.set_meta(pid,"answers",saved)
+    prd=self._prd_of(pid); prd.answers=saved
+    self.store.db.execute("UPDATE projects SET prd=? WHERE id=?",(_json.dumps(prd.to_dict(),ensure_ascii=False),pid));self.store.db.commit()
+    return {"project":pid,"answers":saved,"completeness":_complete(saved),
+            "next_questions":[q.to_dict() for q in _next_q(saved)]}
+def _research_project(self,pid,online=False):
+    self._guard(); prd=self._prd_of(pid); answers=self.store.get_meta(pid,"answers",{}) or {}
+    result=_research(prd.domain,prd.idea,answers,online=online)
+    self.store.set_meta(pid,"research",result); self.store.set_project_state(pid,"researched")
+    return {"project":pid,"research":result}
+def _propose_project(self,pid,selected_keys=None):
+    self._guard(); prd=self._prd_of(pid); answers=self.store.get_meta(pid,"answers",{}) or {}
+    research=self.store.get_meta(pid,"research") or self.research_project(pid)["research"]
+    proposals=_propose(prd.domain,research,answers); selected=_select(proposals,selected_keys)
+    self.store.set_meta(pid,"proposals",proposals);self.store.set_meta(pid,"selected_features",selected)
+    return {"project":pid,"proposals":proposals,"selected_features":selected,
+            "next":"review proposals, optionally select keys, then plan-full"}
+def _plan_full(self,pid,selected_keys=None):
+    self._guard(); answers=self.store.get_meta(pid,"answers",{}) or {}
+    comp=_complete(answers)
+    if not comp["ready_for_full_plan"]:
+        raise PermissionError(f"Discovery incomplete {comp['percent']}%; missing {comp['missing']}")
+    if self.store.get_meta(pid,"research") is None: self.research_project(pid)
+    if selected_keys is not None or self.store.get_meta(pid,"proposals") is None:
+        self.propose_project(pid,selected_keys)
+    plan=_build_full_plan(self._prd_of(pid),answers,self.store.get_meta(pid,"research"),
+        self.store.get_meta(pid,"proposals"),self.store.get_meta(pid,"selected_features"))
+    self.store.set_meta(pid,"full_plan",plan);self.store.set_project_state(pid,"awaiting_full_plan_approval")
+    return {"project":pid,"plan":plan,"markdown":_plan_md(plan),
+            "next":"approve-plan (digest-bound), then build-full"}
+def _approve_plan(self,pid):
+    plan=self.store.get_meta(pid,"full_plan")
+    if not plan: raise PermissionError("No full plan; run plan-full first")
+    aid=self.store.approve(pid,"full-plan",{"plan":plan});self.store.set_project_state(pid,"full_plan_approved")
+    return {"approval":aid,"project":pid}
+def _build_full(self,pid,executor="manual",target=None):
+    self._guard(); plan=self.store.get_meta(pid,"full_plan")
+    if not plan: raise PermissionError("No full plan; run plan-full first")
+    if not self.store.consume_approval(pid,"full-plan",{"plan":plan}):
+        raise PermissionError("No unused digest-bound FULL PLAN approval")
+    # reuse scaffold/docs via PRD approval internally is not assumed: scaffold directly
+    prd=self._prd_of(pid); project=self.store.get_project(pid); dest=target or project["repo"]
+    slices=_slice_prd(prd); scaf=_scaffold(dest,prd); docs=_generate_docs(dest,prd,slices)
+    _Path(dest,"FULL_PLAN.md").write_text(_plan_md(plan))
+    task_ids=[]
+    for s in plan["slices"]:
+        tid=self.store.create_task(s["title"],s["prompt"],project["repo"])
+        self.store.event(tid,"slice",{"project":pid,"key":s["key"],"depends_on":s["depends_on"],
+                                      "skills":[x["name"] for x in s["skills"]]})
+        task_ids.append({"key":s["key"],"task":tid,"title":s["title"],"skills":[x["name"] for x in s["skills"]]})
+    self.store.set_project_state(pid,"building")
+    return {"project":pid,"scaffold":scaf,"docs":docs,"tasks":task_ids,
+            "preview":str(_Path(dest)/"preview.html"),"full_plan":str(_Path(dest)/"FULL_PLAN.md"),
+            "next":"execute slices in dependency order with mapped skills; verify/repair; Draft PR only"}
+def _skills(self): return {"skills":sorted(_discover_skills().values(),key=lambda x:x["name"])}
+for _n,_f in [("discover",_discover),("research_project",_research_project),("propose_project",_propose_project),
+              ("plan_full",_plan_full),("approve_plan",_approve_plan),("build_full",_build_full),("skills",_skills)]:
+    setattr(Factory,_n,_f)

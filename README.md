@@ -59,3 +59,20 @@ See `docs/ARCHITECTURE.md` and `NOTICE.md` for sources, licenses, and research b
   Python 3.11 and 3.12 with zero installed dependencies.
 - First real run: see `examples/laravel-task.md`.
 - Security model: `SECURITY.md`. Contributing rules: `CONTRIBUTING.md`.
+
+## Discovery → research → full-plan approval (v1.1)
+```bash
+python -m zerofactory.cli idea "منصة حجز عيادة أسنان" /path/to/laravel-app
+python -m zerofactory.cli discover <project> --interactive   # 23 required questions + follow-ups
+python -m zerofactory.cli research <project> --online        # competitors/design/GitHub, sourced; omit --online = offline patterns
+python -m zerofactory.cli propose <project>                  # scored feature additions; --select key1,key2
+python -m zerofactory.cli plan-full <project>                # answers+research+selected+slices+skills
+python -m zerofactory.cli approve-plan <project>             # digest-bound, single-use FULL plan gate
+python -m zerofactory.cli build-full <project>               # scaffold+docs+FULL_PLAN.md+skilled slice tasks
+python -m zerofactory.cli skills                             # local professional skills registry
+```
+Execution slices carry mapped professional skills (Matt Pocock engineering,
+Laravel/security/frontend-design/Arabic RTL/marketing) discovered from local
+`SKILL.md` files (`ZEROFACTORY_SKILLS_DIRS` to add roots); executor prompts
+embed the governing skill paths. Research never invents competitor facts:
+offline mode is labelled unverified patterns; online findings carry URLs.
