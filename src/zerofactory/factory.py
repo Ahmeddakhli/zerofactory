@@ -251,3 +251,12 @@ def _skills(self): return {"skills":sorted(_discover_skills().values(),key=lambd
 for _n,_f in [("discover",_discover),("research_project",_research_project),("propose_project",_propose_project),
               ("plan_full",_plan_full),("approve_plan",_approve_plan),("build_full",_build_full),("skills",_skills)]:
     setattr(Factory,_n,_f)
+
+from .business import business_plan as _business_plan, business_markdown as _business_md
+def _business_project(self,pid):
+    self._guard(); plan=_business_plan(self._prd_of(pid),self.store.get_meta(pid,"answers",{}) or {},
+                                       self.store.get_meta(pid,"research"))
+    self.store.set_meta(pid,"business_plan",plan)
+    return {"project":pid,"business":plan,"markdown":_business_md(plan),
+            "next":"record an economic_signal in discovery answers, then plan-full"}
+Factory.business_project=_business_project

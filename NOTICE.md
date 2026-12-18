@@ -53,3 +53,14 @@ Ahmed Dakhli explicitly authorized reuse of his own
 stdlib scale: deny-always-wins policy layering, dispatch leases with
 monotonic fencing tokens, verification evidence rows, append-only events,
 digest-bound single-use approvals. No wholesale code copy was needed.
+
+## Video-informed business lifecycle (ideas only)
+Omar Maher, "إزاي تبني شركة كاملة لوحدك بالـ AI؟" (YouTube, 2026):
+https://youtu.be/2nf2X91wZNA — general concepts only, original code, no
+transcript/text copied: six business stages, demand validation/economic
+signal before scaling, service-first then product, specialist agent roles,
+skills/connectors/plugins/memory, deterministic automation for fixed steps vs
+agents for ambiguity, learn-how-to-learn feedback loop. Paid subscriptions,
+auto-outreach/spam, broad connector access and autonomous selling were
+rejected for zero-cost/human-gate policy. No public code repository by this
+creator was verified; similarly named GitHub accounts were not attributed.

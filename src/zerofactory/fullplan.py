@@ -2,6 +2,7 @@
 from __future__ import annotations
 from .planning import slice_prd
 from .skills import skills_for_slice, prompt_block
+from .business import business_plan, business_markdown
 
 def build_full_plan(prd, answers, research, proposals, selected):
     slices=[]
@@ -20,7 +21,8 @@ def build_full_plan(prd, answers, research, proposals, selected):
       "architecture":prd.architecture,"qa_gates":["php artisan test","Pint/Larastan if installed",
         "composer audit","secret scan","diff gates","RTL/mobile preview","independent code-review skill"],
       "delivery":"Draft PR only; human approves preview, merge, deploy",
-      "approval_required":"full-plan digest (single-use)"}
+      "approval_required":"full-plan digest (single-use)",
+      "business":business_plan(prd,answers,research)}
 
 def plan_markdown(plan):
     sel="\n".join(f"- {p['title']} (score {p['score']}, {p['phase']})" for p in plan["selected_features"]) or "- none"
@@ -51,4 +53,6 @@ def plan_markdown(plan):
 
 ## Delivery
 {plan['delivery']}. Approval: {plan['approval_required']}.
+
+{business_markdown(plan['business']) if plan.get('business') else ''}
 """

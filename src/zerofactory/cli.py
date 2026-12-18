@@ -31,6 +31,7 @@ def main(argv=None):
     apl=sub.add_parser("approve-plan"); apl.add_argument("project")
     bf=sub.add_parser("build-full"); bf.add_argument("project"); bf.add_argument("--executor",default="manual"); bf.add_argument("--target")
     sub.add_parser("skills")
+    bp=sub.add_parser("business-plan"); bp.add_argument("project")
     args=p.parse_args(argv)
     f=Factory(args.db,Policy.load(args.policy))
     out=None
@@ -57,6 +58,7 @@ def main(argv=None):
     elif args.cmd=="approve-plan": out=f.approve_plan(args.project)
     elif args.cmd=="build-full": out=f.build_full(args.project,args.executor,args.target)
     elif args.cmd=="skills": out=f.skills()
+    elif args.cmd=="business-plan": out=f.business_project(args.project)
     print(json.dumps(out,ensure_ascii=False,indent=2,default=str))
 
 if __name__=="__main__": main()

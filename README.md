@@ -76,3 +76,15 @@ Laravel/security/frontend-design/Arabic RTL/marketing) discovered from local
 `SKILL.md` files (`ZEROFACTORY_SKILLS_DIRS` to add roots); executor prompts
 embed the governing skill paths. Research never invents competitor facts:
 offline mode is labelled unverified patterns; online findings carry URLs.
+
+## One-person company lifecycle (v1.2)
+```bash
+python -m zerofactory.cli business-plan <project>
+```
+Adds the six business stages (discovery, demand validation, execution,
+distribution, sales, support), an evidence score that refuses "validated"
+without a recorded economic signal, service-first MVP experiments, specialist
+agent roles with autonomy levels, and the model/tools/memory/skills contract
+with a bounded act->check->feedback->improve loop. Agents prepare evidence and
+drafts only: external sends, prices, publishing, merge and deploy stay human.
+The full plan now embeds this lifecycle.

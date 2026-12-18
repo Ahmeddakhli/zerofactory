@@ -37,6 +37,8 @@ QUESTIONS = [
  Question("constraints","delivery","ما القيود: ميزانية، استضافة، تقنيات مفروضة، موعد إطلاق؟"),
  Question("success_metric","delivery","ما رقم النجاح القابل للقياس بعد 30 يومًا؟"),
  Question("risks","delivery","ما أكبر المخاطر أو الأمور غير المؤكدة؟"),
+ Question("economic_signal","validation","ما الدليل الاقتصادي الحالي؟ مقابلات/استبيان/حجوزات/عميل دفع أو مستعد يدفع؟ اكتب الأرقام.",False),
+ Question("distribution_channel","validation","أين يوجد العميل فعلًا؟ قناة واحدة للوصول والمحتوى والبيع.",False),
 ]
 
 FOLLOWUPS = [
