@@ -88,3 +88,13 @@ agent roles with autonomy levels, and the model/tools/memory/skills contract
 with a bounded act->check->feedback->improve loop. Agents prepare evidence and
 drafts only: external sends, prices, publishing, merge and deploy stay human.
 The full plan now embeds this lifecycle.
+
+## Debate review, crews, evidence (v1.3, Nagdy-informed)
+```bash
+python -m zerofactory.cli crew review --risk security
+```
+Task-type routing with thinking effort and ready-made crews (implementation /
+tests / review / ui), two-model debate review (main findings; challenger
+confirms, refutes only with code evidence, or downgrades; P0/P1 blocks),
+before/after evidence packs, and blind UI hill-climb rounds where a losing
+fix is reverted. Local/manual lanes by default: zero cost, human commits.

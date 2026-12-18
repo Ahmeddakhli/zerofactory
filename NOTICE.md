@@ -64,3 +64,11 @@ agents for ambiguity, learn-how-to-learn feedback loop. Paid subscriptions,
 auto-outreach/spam, broad connector access and autonomous selling were
 rejected for zero-cost/human-gate policy. No public code repository by this
 creator was verified; similarly named GitHub accounts were not attributed.
+
+Ahmed Nagdy channel review (18 Dec 2026): Software Factory / Delegate Skills /
+Debate Review (400 PR) / Magic Mix workflow / SaaS series / Spec-Kit videos and
+MIT repos delegate-skills, guard-skills, review-skills, design-hillclimb
+(basarai has no verified license: ideas only, no code). Adopted as original
+code: crews + thinking-effort routing, debate review P0/P1/P2/Nitpick,
+evidence-before/after, blind hill-climb tally. Rejected: paid subscription
+fuel, auto-merge bots, WordPress/Clerk/Supabase stack (Laravel target).

@@ -32,6 +32,7 @@ def main(argv=None):
     bf=sub.add_parser("build-full"); bf.add_argument("project"); bf.add_argument("--executor",default="manual"); bf.add_argument("--target")
     sub.add_parser("skills")
     bp=sub.add_parser("business-plan"); bp.add_argument("project")
+    cr=sub.add_parser("crew"); cr.add_argument("kind"); cr.add_argument("--risk",default="normal")
     args=p.parse_args(argv)
     f=Factory(args.db,Policy.load(args.policy))
     out=None
@@ -59,6 +60,8 @@ def main(argv=None):
     elif args.cmd=="build-full": out=f.build_full(args.project,args.executor,args.target)
     elif args.cmd=="skills": out=f.skills()
     elif args.cmd=="business-plan": out=f.business_project(args.project)
+    elif args.cmd=="crew":
+        from .review import route_task; out=route_task(args.kind,args.risk)
     print(json.dumps(out,ensure_ascii=False,indent=2,default=str))
 
 if __name__=="__main__": main()
