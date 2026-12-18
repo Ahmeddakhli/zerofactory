@@ -1,0 +1,48 @@
+# zerofactory — مصنع برمجيات بتكلفة صفرية
+
+Local-first software factory that turns a spec into a **Draft Pull Request**.
+It never merges and never deploys. A human does both.
+
+## Zero-cost by design
+- Core: Python 3.11+ standard library only. No dependencies, no API keys, no cloud.
+- State: SQLite on your machine.
+- Default executor: Aider (Apache-2.0) + a local Ollama model (MIT), or manual editing.
+- Optional executor: OpenHands (MIT) inside Docker only.
+- Optional orchestration adapter: LangGraph (MIT) + SQLite checkpointer.
+
+## Flow
+`ready → planning → awaiting_spec_approval → implementing (git worktree) →
+verifying (diff gates + Laravel/PHP tests) → awaiting_review → draft_pr → done`
+
+Approvals are digest-bound and single-use: approving plan v1 does not approve plan v2,
+and one approval cannot be replayed. A kill switch stops all execution.
+
+## Quickstart
+```bash
+export PYTHONPATH=src
+python -m zerofactory.cli create "Fix null crash" "Guard null user in ProfileController" /path/to/laravel-app
+python -m zerofactory.cli plan <task> "1) reproduce 2) guard 3) test"
+python -m zerofactory.cli approve-spec <task> "1) reproduce 2) guard 3) test"
+python -m zerofactory.cli execute <task> "1) reproduce 2) guard 3) test" --executor manual
+python -m zerofactory.cli verify <task> <worktree>
+python -m zerofactory.cli approve-review <task> "diff ok, tests green"
+python -m zerofactory.cli draft-pr <task> <worktree> factory/<task> "Fix null crash" "diff ok, tests green"
+# add --execute only when you want the branch pushed and the DRAFT PR created
+python -m unittest discover -s tests -v
+```
+
+## Safety invariants (enforced in code, not just docs)
+1. `auto_merge` / `auto_deploy` cannot be enabled; policy loading raises.
+2. Output is a Draft PR only.
+3. Every task runs in its own git worktree; main is never touched.
+4. Diff gates: max files/lines, forbidden paths (`.env`, keys, `vendor/`), secret scan.
+5. Deterministic tests (Laravel `php artisan test` auto-detected) before human review.
+6. Append-only event log in SQLite: plans, approvals, executions, verifications.
+
+See `docs/ARCHITECTURE.md` and `NOTICE.md` for sources, licenses, and research basis.
+
+## Repository readiness
+- CI: GitHub Actions (`.github/workflows/ci.yml`) runs the full test suite on
+  Python 3.11 and 3.12 with zero installed dependencies.
+- First real run: see `examples/laravel-task.md`.
+- Security model: `SECURITY.md`. Contributing rules: `CONTRIBUTING.md`.

@@ -1,0 +1,11 @@
+[factory]
+max_files = 20
+max_diff_lines = 800
+max_attempts = 2
+timeout_seconds = 1800
+allowed_paths = ["**"]
+forbidden_paths = [".env*", "*.pem", "*.key", "id_rsa*", ".git/*", "vendor/*", "node_modules/*"]
+# Invariants enforced in code; changing these raises an error.
+auto_merge = false
+auto_deploy = false
+draft_pr_only = true

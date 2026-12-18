@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "zerofactory"
+version = "0.1.0"
+description = "Zero-cost local-first software factory. Draft PRs only; humans merge and deploy."
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+[project.optional-dependencies]
+langgraph = ["langgraph", "langgraph-checkpoint-sqlite"]
+aider = ["aider-chat"]
+[project.scripts]
+zerofactory = "zerofactory.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
