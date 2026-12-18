@@ -38,3 +38,46 @@ were re-implemented cleanly at MVP scale here: digest-bound single-use
 approvals, append-only events, policy invariants, Draft-PR-only output.
 If Ahmed adds a license (e.g. MIT) to that repo, its mature modules
 (policy resolver, dispatch, sandbox proofs) can be merged in wholesale.
+
+## v1.0 additions
+| Source | License | What we took (ideas only, original code) |
+|---|---|---|
+| GitHub Spec Kit | MIT | constitution -> spec -> plan -> tasks flow |
+| BMAD-METHOD | MIT | clarifying questions, role slicing |
+| MetaGPT | MIT | SOP-style staged roles (ICLR 2024) |
+| Ahmed Nagdy delegate-skills / guard-skills / review-skills / design-hillclimb (github.com/amElnagdy) | MIT | lane routing (plan strong / implement cheap / review strong), post-generation guard lenses re-targeted to Laravel, brief->structured result->human commits, UI hill-climb with revert |
+| Laravel | MIT | target framework conventions; no framework code vendored |
+
+Ahmed Dakhli explicitly authorized reuse of his own
+`Ahmeddakhli/software-factory` (18 Dec 2026). Concepts re-implemented at
+stdlib scale: deny-always-wins policy layering, dispatch leases with
+monotonic fencing tokens, verification evidence rows, append-only events,
+digest-bound single-use approvals. No wholesale code copy was needed.
+
+## Video-informed business lifecycle (ideas only)
+Omar Maher, "إزاي تبني شركة كاملة لوحدك بالـ AI؟" (YouTube, 2026):
+https://youtu.be/2nf2X91wZNA — general concepts only, original code, no
+transcript/text copied: six business stages, demand validation/economic
+signal before scaling, service-first then product, specialist agent roles,
+skills/connectors/plugins/memory, deterministic automation for fixed steps vs
+agents for ambiguity, learn-how-to-learn feedback loop. Paid subscriptions,
+auto-outreach/spam, broad connector access and autonomous selling were
+rejected for zero-cost/human-gate policy. No public code repository by this
+creator was verified; similarly named GitHub accounts were not attributed.
+
+Ahmed Nagdy channel review (18 Dec 2026): Software Factory / Delegate Skills /
+Debate Review (400 PR) / Magic Mix workflow / SaaS series / Spec-Kit videos and
+MIT repos delegate-skills, guard-skills, review-skills, design-hillclimb
+(basarai has no verified license: ideas only, no code). Adopted as original
+code: crews + thinking-effort routing, debate review P0/P1/P2/Nitpick,
+evidence-before/after, blind hill-climb tally. Rejected: paid subscription
+fuel, auto-merge bots, WordPress/Clerk/Supabase stack (Laravel target).
+
+## Coursera syllabi (concepts only)
+Public official Coursera descriptions/syllabi for IBM Building AI Agents and
+Agentic Workflows, IBM RAG and Agentic AI, Large Language Models for
+Developers, and AI Automation Engineer with n8n were studied 18 Dec 2026.
+No course text, code, quizzes, assignments, or certificates were copied or
+completed. Concepts re-implemented originally: checkpoint/interrupt state,
+tool allowlists/schema/approval, memory retrieval/citations, evaluation,
+guardrails, traces, HITL approval payloads.
