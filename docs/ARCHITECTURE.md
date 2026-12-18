@@ -30,10 +30,18 @@ Honest limit: zero cost means a smaller local model. The factory compensates
 with small tasks, deterministic gates, and human approval — and stays
 model-agnostic so a stronger model can be swapped in later without rebuild.
 
+## v1.0 idea-to-product pipeline
+idea -> intake PRD (deterministic, Arabic/English, domain templates) +
+clarifying questions -> [PRD GATE] -> vertical slices -> Laravel scaffold
+overlay + docs + preview -> per-slice worktree execution (lanes: plan /
+implement / review / ui) -> repair loop (verify -> executor -> re-verify,
+bounded, evidence rows, lease+fencing) -> QA gates (diff, secret, Laravel
+guards, php -l, tests, Pint/Larastan/composer-audit/gitleaks/semgrep if
+installed) -> [REVIEW GATE] -> Draft PR -> human merges/deploys.
+
 ## Roadmap
-1. LangGraph adapter with `interrupt()` gates mirroring spec/review approval.
-2. Executor benchmark: Aider vs OpenHands on 10 real Laravel tasks
-   (tests passed, diff size, human interventions) — SWE-bench style.
-3. GitHub Issue intake (label → task) via `gh`, still Draft-PR-only.
-4. Merge mature modules from Ahmeddakhli/software-factory after it gets a license.
-5. Independent reviewer agent (read-only) as an extra gate, never a substitute for tests.
+1. Executor benchmark: Aider vs OpenHands on 10 real Laravel tasks (SWE-bench style).
+2. GitHub Issue intake (label -> task) via `gh`, still Draft-PR-only.
+3. Debate review lane (two model families, evidence refutation, P0/P1/P2).
+4. UI hill-climb rounds with screenshot scoring and revert.
+5. LangGraph adapter with `interrupt()` gates mirroring approvals.

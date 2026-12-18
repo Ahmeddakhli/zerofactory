@@ -38,3 +38,27 @@ class Policy:
         if any(fnmatch.fnmatch(p, pat) or fnmatch.fnmatch(Path(p).name, pat) for pat in self.forbidden):
             return False
         return any(fnmatch.fnmatch(p, pat) for pat in self.allowed)
+
+def resolve_policy(*layers: Policy) -> Policy:
+    """Deny-always-wins layering (concept from Ahmed's software-factory,
+    re-implemented with his permission): the strictest limit wins, forbidden
+    paths union, allowed paths intersect by keeping the narrowest layer."""
+    if not layers:
+        return Policy()
+    return Policy(
+        max_files=min(p.max_files for p in layers),
+        max_diff_lines=min(p.max_diff_lines for p in layers),
+        max_attempts=min(p.max_attempts for p in layers),
+        timeout_seconds=min(p.timeout_seconds for p in layers),
+        forbidden=tuple(sorted({f for p in layers for f in p.forbidden})),
+        allowed=min((p.allowed for p in layers), key=len),
+    )
+
+# Lane routing (idea: Ahmed Nagdy delegate-skills, MIT — plan strong,
+# implement cheap/local, review strong; here all lanes default to zero-cost).
+LANES = {
+    "plan": {"executor": "ollama", "model": "qwen2.5-coder:7b"},
+    "implement": {"executor": "aider", "model": "ollama/qwen2.5-coder:7b"},
+    "review": {"executor": "manual", "model": None},
+    "ui": {"executor": "manual", "model": None},
+}

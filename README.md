@@ -1,6 +1,6 @@
 # zerofactory — مصنع برمجيات بتكلفة صفرية
 
-Local-first software factory that turns a spec into a **Draft Pull Request**.
+Local-first software factory that turns an **idea** into a professional Laravel product delivered as a **Draft Pull Request**: idea → PRD + clarifying questions → human approval → vertical-slice tasks → Laravel scaffold (RTL, roles, policies, tests) → executor (manual/Aider+Ollama/OpenHands-Docker) → repair loop → QA/security gates → preview + docs → Draft PR.
 It never merges and never deploys. A human does both.
 
 ## Zero-cost by design
@@ -17,7 +17,20 @@ verifying (diff gates + Laravel/PHP tests) → awaiting_review → draft_pr → 
 Approvals are digest-bound and single-use: approving plan v1 does not approve plan v2,
 and one approval cannot be replayed. A kill switch stops all execution.
 
-## Quickstart
+## Quickstart: idea -> product
+```bash
+export PYTHONPATH=src
+python -m zerofactory.cli idea "منصة حجز مواعيد عيادة أسنان" /path/to/laravel-app
+python -m zerofactory.cli approve-prd <project>
+python -m zerofactory.cli build <project>          # scaffold + docs + preview + slice tasks
+python -m zerofactory.cli preview <project>        # static preview.html + serve command
+python -m zerofactory.cli qa /path/to/laravel-app  # diff/secret/Laravel guards/lint/tests/tools
+python -m zerofactory.cli report <project>
+```
+Then execute each slice task with the flow below (plan → approve-spec → execute →
+verify/repair → approve-review → draft-pr).
+
+## Quickstart: single task
 ```bash
 export PYTHONPATH=src
 python -m zerofactory.cli create "Fix null crash" "Guard null user in ProfileController" /path/to/laravel-app

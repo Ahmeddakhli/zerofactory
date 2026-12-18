@@ -38,3 +38,18 @@ were re-implemented cleanly at MVP scale here: digest-bound single-use
 approvals, append-only events, policy invariants, Draft-PR-only output.
 If Ahmed adds a license (e.g. MIT) to that repo, its mature modules
 (policy resolver, dispatch, sandbox proofs) can be merged in wholesale.
+
+## v1.0 additions
+| Source | License | What we took (ideas only, original code) |
+|---|---|---|
+| GitHub Spec Kit | MIT | constitution -> spec -> plan -> tasks flow |
+| BMAD-METHOD | MIT | clarifying questions, role slicing |
+| MetaGPT | MIT | SOP-style staged roles (ICLR 2024) |
+| Ahmed Nagdy delegate-skills / guard-skills / review-skills / design-hillclimb (github.com/amElnagdy) | MIT | lane routing (plan strong / implement cheap / review strong), post-generation guard lenses re-targeted to Laravel, brief->structured result->human commits, UI hill-climb with revert |
+| Laravel | MIT | target framework conventions; no framework code vendored |
+
+Ahmed Dakhli explicitly authorized reuse of his own
+`Ahmeddakhli/software-factory` (18 Dec 2026). Concepts re-implemented at
+stdlib scale: deny-always-wins policy layering, dispatch leases with
+monotonic fencing tokens, verification evidence rows, append-only events,
+digest-bound single-use approvals. No wholesale code copy was needed.
