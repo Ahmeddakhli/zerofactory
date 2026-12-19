@@ -8,8 +8,9 @@ vendored here — `composer create-project laravel/laravel` remains the base.
 """
 from __future__ import annotations
 
-import html
 from pathlib import Path
+
+from .preview import preview_html
 
 LAYOUT = """<!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
@@ -226,20 +227,3 @@ def scaffold(target: str | Path, prd, force: bool = False) -> dict:
     return {"target": str(root), "written": written, "skipped": skipped}
 
 
-def preview_html(prd) -> str:
-    features = "".join(f"<li>{html.escape(f)}</li>" for f in prd.features)
-    direction = "rtl" if prd.rtl else "ltr"
-    lang = "ar" if prd.rtl else "en"
-    return f"""<!DOCTYPE html>
-<html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(prd.title)} — Preview</title>
-<style>body{{font-family:system-ui,Tahoma,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;font-size:17px;line-height:1.7}}
-header{{background:#0f172a;color:#fff;padding:28px 20px}}main{{max-width:900px;margin:auto;padding:20px}}
-.card{{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(15,23,42,.08)}}
-.btn{{display:inline-block;background:#0e7490;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none}}</style>
-</head><body><header><h1>{html.escape(prd.title)}</h1><p>{html.escape(prd.summary)}</p></header>
-<main><div class="card"><h2>Features</h2><ul>{features}</ul>
-<p><a class="btn" href="#">Get started</a></p>
-<p>Idea: {html.escape(prd.idea)}</p></div></main></body></html>
-"""
